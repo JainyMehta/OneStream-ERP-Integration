@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ERPIntegrationService.Tests/ERPIntegrationService.Tests.csproj" />
+  <Project Path="ERPIntegrationService/ERPIntegrationService.csproj" />
+</Solution>
