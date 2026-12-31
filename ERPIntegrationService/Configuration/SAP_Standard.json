@@ -1,0 +1,20 @@
+{
+  "profileId": "SAP_STANDARD",
+  "profileVersion": 1,
+  "erpSystem": "SAP",
+  "fileFormat": "CSV",
+  "columnMappings": {
+    "SourceID": "BELNR",
+    "Entity": "BUKRS",
+    "Account": "HKONT",
+    "Currency": "WAERS",
+    "Department": "KOSTL",
+    "IC": "VBUND",
+    "Amount": "DMBTR"
+  },
+  "defaultValues": {
+    "Scenario": "Actual",
+    "IC": "None"
+  },
+  "amountCulture": "en-US"
+}
