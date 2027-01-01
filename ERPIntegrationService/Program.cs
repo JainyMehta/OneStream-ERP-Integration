@@ -1,33 +1,38 @@
+using ERPIntegrationService.Interfaces;
+using ERPIntegrationService.Services;
+using ERPIntegrationService.Parsers;
+using ERPIntegrationService.Factories;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Register controller-based APIs.
+// Register controllers and error handling.
 builder.Services.AddControllers();
-
-// Register standardized API error responses.
 builder.Services.AddProblemDetails();
 
+// Register file parsers.
+builder.Services.AddScoped<IFileParser, CsvParser>();
+
+// Register parser factory.
+builder.Services.AddScoped<IParserFactory, ParserFactory>();
+
+// Register mapping services.
+builder.Services.AddScoped<IMappingProfileLoader, MappingProfileLoader>();
+builder.Services.AddScoped<IMappingService, MappingService>();
+
+// Register CSV export service.
+builder.Services.AddScoped<ICsvExportService, CsvExportService>();
+
+// Register conversion service.
+builder.Services.AddScoped<IConversionService, ConversionService>();
+
 var app = builder.Build();
 
-// Global exception handling.
+// Configure HTTP request pipeline.
 app.UseExceptionHandler();
-
-// Generate problem details for empty error responses.
 app.UseStatusCodePages();
 
-// Enable HTTPS redirection.
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection(); // Disabled for local POC.
 
-// Register controller endpoints.
 app.MapControllers();
 
-// Start the application.
 app.Run();
-
-/* var builder = WebApplication.CreateBuilder(args);
-var app = builder.Build();
-
-app.MapGet("/", () => "Hello World!");
-
-app.Run(); */
-
